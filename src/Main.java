@@ -138,6 +138,7 @@ public class Main {
 		String command = scanner.nextLine();
 		System.out.println(command);
 		while (!command.equals("4")) {
+			System.out.println(command);
 			switch (command) {
 				case "1":
 					addProduct();
@@ -153,12 +154,10 @@ public class Main {
 					printConsole();
 					break;
 				case "4":
-					System.out.println("4");
 					break;
 				default:
-
-					break;
 			}
+			return;
 		}
 	}
 
