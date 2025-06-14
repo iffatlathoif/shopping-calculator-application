@@ -79,12 +79,12 @@ public class Main {
 			System.out.print("Price:");
 			price = scanner.nextLong();
 		}
-		System.out.println("Quantity:");
+		System.out.print("Quantity:");
 		int quantity;
 		quantity = scanner.nextInt();
 		if (quantity <= 0) {
 			System.out.println("Quantity tidak boleh negative: ");
-			System.out.println("Quantity:");
+			System.out.print("Quantity:");
 			quantity = scanner.nextInt();
 		}
 		int size = products.size();
@@ -115,8 +115,9 @@ public class Main {
 		int total = 0;
 		for (Product product : products) {
 			total += product.getPrice() * product.getQuantity();
-			System.out.println("Subtotal: " + total);
 		}
+
+		System.out.println("Total :" + total);
 
 		if (total >= 500000) {
 			total -= (total * 10 / 100);
@@ -136,9 +137,7 @@ public class Main {
 		System.out.println("4. Exit");
 		System.out.print("Choose menu: ");
 		String command = scanner.nextLine();
-		System.out.println(command);
 		while (!command.equals("4")) {
-			System.out.println(command);
 			switch (command) {
 				case "1":
 					addProduct();
@@ -150,7 +149,7 @@ public class Main {
 					break;
 				case "3":
 					displayHeader("CALCULATE TOTAL");
-					System.out.println(totalPrice());
+					totalPrice();
 					printConsole();
 					break;
 				case "4":
