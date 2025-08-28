@@ -1,92 +1,100 @@
-# shopping-calculator-app
+# 🧮 Shopping Calculator Application
 
+## 📑 Deskripsi
+Buatkan sebuah aplikasi kalkulator tagihan belanja berbasis CLI (Command Line Interface) menggunakan bahasa pemrograman Java untuk mengelola daftar belanja harian.
 
+## 🕰️ Waktu Pengerjaan
+**1 jam**
 
-## Getting started
+## 🎯 Tujuan Challenge
+Menguji kemampuan peserta dalam :
+- Pemahaman Java fundamental (variabel, tipe data, operator)
+- Penggunaan struktur kontrol (if/else, switch, loop)
+- Penerapan OOP sederhana (class, object, method)
+- Penggunaan ArrayList
+- Input/Output handling
+- Problem solving dan logical thinking
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 🔎 Spesifikasi Aplikasi
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### 🪶 Fitur yang Harus Ada:
+1. **Tambah Data Barang**
+    - Input nama barang
+    - Input harga satuan
+    - Input jumlah barang
+    - Contoh tampilan :
+      === ADD ITEM ===
+      Item name: coffee
+      Price: 35000
+      Quantity: 2
+      Item successfully added!
 
-## Add your files
+2. **Menampilkan Daftar Belanja**
+    - Tampilkan semua barang yang sudah ditambahkan
+    - Format: No | Nama Barang | Harga | Jumlah | Subtotal
+    - Contoh tampilan :
+      === SHOPPING LIST ===
+      No. | Item Name | Price | Qty | Subtotal
+      ----------------------------------------
+        1. | coffee     | 35000.00 |   2 | 70000.00
+        2. | tea        | 25000.00 |   3 | 75000.00
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+3. **Menghitung Total Belanja**
+    - Hitung total seluruh belanja
+    - Terapkan sistem diskon:
+        - Total >= Rp 500.000: diskon 10%
+        - Total >= Rp 200.000: diskon 5%
+        - Total < Rp 200.000: tidak ada diskon
+    - Contoh tampilan :
+      === CALCULATE TOTAL ===
+      Subtotal: 145000.00
+      Total Payment: 145000.00
 
+4. **Menu Interaktif**
+    - Menu pilihan yang user-friendly
+    - Validasi input user
+
+## Kriteria Penilaian
+1. **Fungsionalitas (40%)**: Apakah aplikasi berjalan sesuai spesifikasi?
+2. **Kode Quality (30%)**: Apakah kode rapi, terstruktur, dan mudah dibaca?
+3. **Error Handling (20%)**: Apakah aplikasi menangani input yang salah dengan baik?
+4. **Kreativitas (10%)**: Fitur tambahan atau improvement yang dibuat
+
+## Cara Menjalankan
+```bash
+javac ShoppingCalculator.java
+java ShoppingCalculator
 ```
-cd existing_repo
-git remote add origin https://git.enigmacamp.com/enigma-20/muhamad-iffatullathoif-/shopping-calculator-app.git
-git branch -M master
-git push -uf origin master
+
+## Contoh Output yang Diharapkan
+```
+===== SHOPPING CALCULATOR =====
+1. Add Item
+2. Display Shopping List
+3. Calculate Total
+4. Exit
+Choose menu: 1
+
+=== ADD ITEM ===
+Item name: Buku
+Price: 50000
+Quantity: 3
+Item successfully added!
+
+Press Enter to continue...
 ```
 
-## Integrate with your tools
+## Tips
+- Fokus pada fungsionalitas dasar terlebih dahulu
+- Gunakan nama variabel dan method yang deskriptif
+- Tambahkan komentar jika diperlukan
+- Test edge cases (input kosong, angka negatif, dll)
 
-- [ ] [Set up project integrations](https://git.enigmacamp.com/enigma-20/muhamad-iffatullathoif-/shopping-calculator-app/-/settings/integrations)
+## Catatan Penting
+- Tidak diperbolehkan menggunakan library eksternal
+- Kode harus bisa di-compile dan dijalankan tanpa error
+- Pastikan format output sesuai dengan contoh
+- push di gitlab dengan repo shopping-calculator-app dan kirim link repo ke discord mega pangastuti
 
-## Collaborate with your team
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+**Selamat mengerjakan dan good luck!**

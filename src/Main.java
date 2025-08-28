@@ -8,9 +8,9 @@ class Product {
 	private int id;
 	private String name;
 	private Long price;
-	private int quantity;
+	private long quantity;
 
-	public Product(int id, String name, Long price, int quantity) {
+	public Product(int id, String name, Long price, long quantity) {
 		this.id = id;
 		this.name = name;
 		this.price = price;
@@ -41,11 +41,11 @@ class Product {
 		this.price = price;
 	}
 
-	public int getQuantity() {
+	public long getQuantity() {
 		return quantity;
 	}
 
-	public void setQuantity(int quantity) {
+	public void setQuantity(long quantity) {
 		this.quantity = quantity;
 	}
 }
@@ -55,9 +55,6 @@ public class Main {
 	private static Scanner scanner = new Scanner(System.in);
 
 	public static void main(String[] args) {
-//		addProduct();
-		//getListProduct();
-//		System.out.println(totalPrice());
 		printConsole();
 	}
 
@@ -66,32 +63,36 @@ public class Main {
 		System.out.print("Item name:");
 		String name;
 		name = scanner.nextLine();
-		if (name.isEmpty()) {
+		while (name.isEmpty()) {
 			System.out.println("Nama barang tidak boleh kosong:");
 			System.out.print("Item name:");
 			name = scanner.nextLine();
 		}
-		System.out.print("Price:");
-		long price;
-		price = scanner.nextLong();
-		if (price <= 0) {
-			System.out.println("price tidak boleh negative:");
-			System.out.print("Price:");
-			price = scanner.nextLong();
-		}
-		System.out.print("Quantity:");
-		int quantity;
-		quantity = scanner.nextInt();
-		if (quantity <= 0) {
-			System.out.println("Quantity tidak boleh negative: ");
-			System.out.print("Quantity:");
-			quantity = scanner.nextInt();
-		}
+
+		long price = inputNumber("Price");
+		long quantity = inputNumber("Quantity");
 		int size = products.size();
 		Product product = new Product(++size, name, price, quantity);
 		products.add(product);
 		System.out.println("Item successfully added!");
-		scanner.nextLine();
+	}
+
+	private static long inputNumber(String field) {
+		long result = -1;
+		while (result <= 0) {
+			System.out.print("%s :".formatted(field));
+			try {
+				String input = scanner.nextLine();
+				result = Long.parseLong(input);
+				if (result <= 0) {
+					System.out.println("%s tidak boleh negative:".formatted(field));
+				}
+			} catch (NumberFormatException exception) {
+				System.out.println("Input harus berupa angka yang valid!");
+				result = -1;
+			}
+		}
+		return result;
 	}
 
 	public static void getListProduct() {
